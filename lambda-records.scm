@@ -35,47 +35,47 @@
               (ltmp  (rename 'tmp))]
 
           (list (rename 'define) (cons name args)
-               (list (rename 'lambda) (cons larg lrest)
-                     (cons (rename 'cond)
-                       (foldl
-                         (lambda (acc lst)
-                           (foldr cons acc lst))
-                        
-                         '()
+            (list (rename 'lambda) (cons larg lrest)
+                (foldl
+                  (lambda (acc lst)
+                    (foldr cons acc lst))
+                 
+                  (list (rename 'cond))
 
-                         (map ;; args
-                           (lambda (arg)
-                             (list
+                  (map ;; args
+                    (lambda (arg)
+                      (list
 
-                               ;; get
-                               (list
-                                 (list (rename 'equal?) larg (list (rename 'quote) arg))
-                                 arg)
+                        ;; get
+                        (list
+                          (list (rename 'equal?) larg (list (rename 'quote) arg))
+                          arg)
 
-                               ;; set!
-                               (list
-                                 (list (rename 'equal?) larg
-                                       (list (rename 'quote)
-                                             (string->symbol
-                                               (string-append
-                                                 "set-" (symbol->string arg) "!")))) 
+                        ;; set!
+                        (list
+                          (list (rename 'equal?) larg
+                                (list (rename 'quote)
+                                      (string->symbol
+                                        (string-append
+                                          "set-" (symbol->string arg) "!")))) 
 
-                                 (list (rename 'set!) arg (list (rename 'car) lrest)))
+                          (list (rename 'set!) arg (list (rename 'car) lrest)))
 
-                               ;; clone-set
-                               (list
-                                 (list (rename 'equal?) larg
-                                       (list (rename 'quote)
-                                             (string->symbol
-                                               (string-append
-                                                 "clone-set-" (symbol->string arg))))) 
+                        ;; clone-set
+                        (list
+                          (list (rename 'equal?) larg
+                                (list (rename 'quote)
+                                      (string->symbol
+                                        (string-append
+                                          "clone-set-" (symbol->string arg))))) 
 
-                                 (list (rename 'let)
-                                       (list (list ltmp (cons name args)))
-                                       (list ltmp 
-                                             (list (rename 'quote)
-                                               (string->symbol
-                                                 (string-append "set-" (symbol->string arg) "!")))
-                                             (list (rename 'car) lrest))
-                                       ltmp))))
-                           args))))))))))
+                          (list (rename 'let)
+                                (list (list ltmp (cons name args)))
+                                (list ltmp 
+                                      (list (rename 'quote)
+                                        (string->symbol
+                                          (string-append
+                                            "set-" (symbol->string arg) "!")))
+                                      (list (rename 'car) lrest))
+                                ltmp))))
+                    args)))))))))
