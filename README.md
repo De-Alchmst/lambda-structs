@@ -1,7 +1,7 @@
 # Lambda-Structs
 
 This is an example of structs (as `define-record` was already taken) implemented
-using clojures.
+using closures.
 It is written for [CHICKEN scheme](https://call-cc.org/)
 (`csm -program example ; ./example` to run), but it should be easily ported to
 other Schemes.
