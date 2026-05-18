@@ -32,11 +32,11 @@
   ;; ; create an instance
   ;; (<name> <value1> <value2> ...)
   ;; ; read from a field
-  ;; (<instance> <field>)
+  ;; (<instance> '<field>)
   ;; ; write to a field mutably
-  ;; (<instance> set-<field>! <value>)
+  ;; (<instance> 'set-<field>! <value>)
   ;; ; write to a field immutably (clone and set)
-  ;; (<instance> clone-set-<field> <value>)
+  ;; (<instance> 'clone-set-<field> <value>)
   (define-syntax define-struct
     (er-macro-transformer
       (lambda (exp rename compare)

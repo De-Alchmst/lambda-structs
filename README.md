@@ -19,10 +19,10 @@ other Schemes.
 (p1 'name)
 
 ; write to a field mutably
-(p1 set-age! 37)
+(p1 'set-age! 37)
 
 ; write to a field immutably (clone and set)
-(p1 clone-set-name "Bob")
+(p1 'clone-set-name "Bob")
 ```
 
 See [example.scm](./example.scm).
