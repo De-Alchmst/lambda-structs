@@ -6,7 +6,7 @@
   (define-struct person (name age))
   (define p1 (person "Alice" 30))
   (define p2 (p1 'clone-set-name "Bob"))
-  (p1 'set-age! 31)
+  (p1 'set-age! 37)
 
   ;; line as the compiler will probably complain about p2's type being undefined
   (print "--------------------------------------------------------")
