@@ -1,7 +1,12 @@
 (module example ()
   (import scheme (chicken base)
+          (chicken syntax)
           lambda-records)
 
   (define-record person (name age))
   (define p1 (person "Alice" 30))
-  (print (p1 'name) (p1 'age)))
+  (define p2 (p1 'clone-set-name "Bob"))
+  (print "--------------------------------------------------------")
+  (p1 'set-age! 31)
+  (print (p1 'name) " " (p1 'age))
+  (print (p2 'name) " " (p2 'age)))
