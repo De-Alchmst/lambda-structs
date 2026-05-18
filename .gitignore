@@ -1,0 +1,6 @@
+*.o
+*.so
+*.import.scm
+*.link
+main
+example
